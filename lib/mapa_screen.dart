@@ -1703,7 +1703,8 @@ final List<Map<String, String>> _locaisIcara = [
     }
 
     try {
-      String urlPhoton = "https://photon.komoot.io/api/?q=$queryBusca&limit=5&lang=pt";
+      String queryEncodada = Uri.encodeComponent(queryBusca);
+      String urlPhoton = "https://photon.komoot.io/api/?q=$queryEncodada&limit=5&lang=pt";
       if (_origemPosicao != null) {
         urlPhoton += "&lat=${_origemPosicao!.latitude}&lon=${_origemPosicao!.longitude}";
       }
@@ -1797,7 +1798,7 @@ final List<Map<String, String>> _locaisIcara = [
     setState(() => _calculandoRota = true);
     _formaPagamento = "";
 
-    final url = Uri.parse("http://router.project-osrm.org/route/v1/driving/${_origemPosicao!.longitude},${_origemPosicao!.latitude};${_destinoPosicao!.longitude},${_destinoPosicao!.latitude}?overview=full&geometries=geojson");
+    final url = Uri.parse("https://routing.openstreetmap.de/routed-car/route/v1/driving/${_origemPosicao!.longitude},${_origemPosicao!.latitude};${_destinoPosicao!.longitude},${_destinoPosicao!.latitude}?overview=full&geometries=geojson");
     
     try {
       final response = await http.get(url);
